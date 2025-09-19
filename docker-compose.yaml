@@ -1,0 +1,21 @@
+version: '3.1'
+
+services:
+  n8n:
+    image: n8nio/n8n
+    ports:
+      - '5678:5678'
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=false
+      - N8N_BASIC_AUTH_USER=wahyufiver.id@gmail.com
+      - N8N_BASIC_AUTH_PASSWORD=Saya372004
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - WEBHOOK_URL=https://0afdc778a142.ngrok-free.app
+      - GENERIC_TIMEZONE=Asia/Jakarta
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
+    external: true

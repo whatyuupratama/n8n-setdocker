@@ -1,0 +1,31 @@
+CATATAN PENTING MENJALANKAN N8N + NGROK
+
+1. MATIKAN SEMUA LAYANAN (jika perlu)
+   cd /Users/wahyupratama/Documents/n8n
+   docker-compose down
+   
+1. JALANKAN NGROK
+   Pastikan ngrok sudah berjalan dan mendapatkan URL publik.
+   Contoh: https://xxxx-xxx-xxx.ngrok-free.app
+
+2. UPDATE WEBHOOK_URL DI docker-compose.yaml
+   - Buka file docker-compose.yaml
+   - Ganti nilai WEBHOOK_URL dengan URL ngrok terbaru (tanpa slash di akhir)
+   - Simpan file
+
+3. JALANKAN N8N
+   cd /Users/wahyupratama/Documents/n8n
+   docker-compose up -d
+
+4. AKSES N8N
+   Buka http://localhost:5678 di browser.
+   Tidak perlu login karena N8N_BASIC_AUTH_ACTIVE=false.
+
+5. (Opsional) HAPUS WEBHOOK TELEGRAM LAMA`
+   https://api.telegram.org/bot<GANTI_DENGAN_TOKEN_BOT_ANDA_YANG_BENAR>/deleteWebhook
+
+CATATAN:
+- Setiap kali URL ngrok berubah, update WEBHOOK_URL lalu restart n8n:
+  docker-compose restart n8n
+- Data workflow tetap aman di volume n8n_data.
+- Tidak perlu login
