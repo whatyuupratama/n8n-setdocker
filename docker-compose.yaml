@@ -1,5 +1,4 @@
 version: '3.1'
-
 services:
   n8n:
     image: n8nio/n8n
@@ -11,7 +10,7 @@ services:
       - N8N_BASIC_AUTH_PASSWORD=Saya372004
       - N8N_HOST=localhost
       - N8N_PORT=5678
-      - WEBHOOK_URL=https://0afdc778a142.ngrok-free.app
+      - WEBHOOK_URL=https://555a1593c7df.ngrok-free.app
       - GENERIC_TIMEZONE=Asia/Jakarta
     volumes:
       - n8n_data:/home/node/.n8n
